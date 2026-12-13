@@ -1,7 +1,5 @@
 # System-Context-Menu-Editor
 
-Rename "Folder" and "Shortcut" in the Context Menu.
-
 **新建菜单改名** 可以分别修改 Windows 右键“新建”菜单中**文件夹**和**快捷方式**的菜单文字与初始名称。工具只作用于当前登录用户，已有文件、现有快捷方式和其他新建类型保持原样。
 
 **[下载 Windows 版 EXE](https://github.com/39Asterisk/System-Context-Menu-Editor/releases/latest/download/System-Context-Menu-Editor.exe)** · [查看发行说明和校验值](https://github.com/39Asterisk/System-Context-Menu-Editor/releases/latest)
