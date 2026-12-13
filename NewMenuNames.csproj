@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <ProjectGuid>{A3932FD0-967D-4101-A94B-AF2F0BC341FE}</ProjectGuid>
+    <Configuration Condition=" '$(Configuration)' == '' ">Release</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+    <RootNamespace>NewMenuNames</RootNamespace>
+    <AssemblyName>新建菜单改名</AssemblyName>
+    <OutputType>WinExe</OutputType>
+    <ApplicationManifest>src\app.manifest</ApplicationManifest>
+    <ApplicationIcon>src\App.ico</ApplicationIcon>
+    <OutputPath>dist\</OutputPath>
+    <IntermediateOutputPath>build\obj\$(Configuration)\</IntermediateOutputPath>
+    <Optimize Condition="'$(Configuration)' != 'Debug'">true</Optimize>
+    <DebugType Condition="'$(Configuration)' == 'Debug'">full</DebugType>
+    <WarningLevel>4</WarningLevel>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <CodePage>65001</CodePage>
+    <LangVersion>5</LangVersion>
+  </PropertyGroup>
+  <!-- Framework MSBuild on consumer Windows installations with no developer pack. -->
+  <PropertyGroup Condition="Exists('$(MSBuildToolsPath)\WPF\PresentationFramework.dll')">
+    <_TargetFrameworkDirectories>$(MSBuildToolsPath);$(MSBuildToolsPath)\WPF</_TargetFrameworkDirectories>
+    <_FullFrameworkReferenceAssemblyPaths>$(MSBuildToolsPath)</_FullFrameworkReferenceAssemblyPaths>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)' == 'Tests'">
+    <OutputType>Exe</OutputType>
+    <AssemblyName>IntegrationTests</AssemblyName>
+    <OutputPath>build\</OutputPath>
+    <DefineConstants>TESTS</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xaml" />
+    <Reference Include="System.Xml" />
+    <Reference Include="WindowsBase" />
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+    <Compile Include="src\Names.cs" />
+    <Compile Include="src\RegistryStore.cs" />
+    <Compile Include="src\StringResources.cs" />
+    <Compile Include="src\MenuService.cs" />
+    <Compile Include="src\MainWindow.cs" />
+    <Compile Include="src\Program.cs" Condition="'$(Configuration)' != 'Tests'" />
+    <Compile Include="tests\*.cs" Condition="'$(Configuration)' == 'Tests'" />
+    <None Include="src\app.manifest" />
+    <None Include="src\App.ico" />
+    <None Include="src\StringTemplate.cs" />
+    <None Include="tools\Icon.cs" />
+    <None Include="README.md" />
+    <None Include="ARCHITECTURE.md" />
+    <EmbeddedResource Include="src\MainWindow.xaml"><LogicalName>MainWindow.xaml</LogicalName></EmbeddedResource>
+    <EmbeddedResource Include="src\Logo.xaml"><LogicalName>Logo.xaml</LogicalName></EmbeddedResource>
+    <EmbeddedResource Include="$(IntermediateOutputPath)Strings.dll"><LogicalName>Strings.dll</LogicalName></EmbeddedResource>
+  </ItemGroup>
+  <Target Name="BuildStringTemplate" BeforeTargets="PrepareForBuild"
+          Inputs="src\StringTemplate.cs" Outputs="$(IntermediateOutputPath)Strings.dll">
+    <MakeDir Directories="$(IntermediateOutputPath)" />
+    <Csc TargetType="library" Sources="src\StringTemplate.cs" OutputAssembly="$(IntermediateOutputPath)Strings.dll" CodePage="65001" />
+  </Target>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
